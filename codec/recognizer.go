@@ -7,6 +7,7 @@ import (
 
 	"github.com/getrak/crc16"
 	"github.com/rojack96/gonika/codec/constant"
+	c "github.com/rojack96/gonika/internal/constant"
 )
 
 // ImeiChecker This function checks if the data buffer contains a valid IMEI number and returns it if found.
@@ -21,7 +22,7 @@ func ImeiChecker(dataBuffer any) ([]byte, bool, error) {
 		return nil, false, nil
 	}
 
-	if bytes.HasPrefix(data, []byte(constant.ImeiPrefix)) && len(data) == 17 {
+	if bytes.HasPrefix(data, []byte(c.ImeiPrefix)) && len(data) == 17 {
 		return data[2:], true, nil
 	}
 

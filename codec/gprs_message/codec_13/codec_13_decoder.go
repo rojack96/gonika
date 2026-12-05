@@ -6,7 +6,7 @@ import (
 	"github.com/rojack96/gonika/codec/gprs_message/helpers"
 	mapper "github.com/rojack96/gonika/codec/gprs_message/models"
 	"github.com/rojack96/gonika/codec/models"
-	"github.com/rojack96/gonika/codec/parsers"
+	"github.com/rojack96/gonika/internal/parsers"
 )
 
 type codec13 struct {

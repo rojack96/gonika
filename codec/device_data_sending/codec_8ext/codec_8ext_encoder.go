@@ -8,7 +8,7 @@ import (
 	"github.com/rojack96/gonika/codec/device_data_sending/helpers"
 	"github.com/rojack96/gonika/codec/device_data_sending/models"
 	m "github.com/rojack96/gonika/codec/models"
-	"github.com/rojack96/gonika/codec/parsers"
+	"github.com/rojack96/gonika/internal/parsers"
 )
 
 func NewEncoder() *codec8ext {
