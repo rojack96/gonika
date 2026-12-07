@@ -1,9 +1,9 @@
 package codec12
 
 import (
-	"github.com/rojack96/gonika/codec/gprs_message/helpers"
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/internal/parsers"
+	"github.com/rojack96/gonika/models"
 )
 
 type codec12 struct {

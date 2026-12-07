@@ -8,12 +8,13 @@ import (
 	"github.com/getrak/crc16"
 	"github.com/rojack96/gonika/codec/constant"
 	c "github.com/rojack96/gonika/internal/constant"
+	"github.com/rojack96/gonika/internal/helpers"
 )
 
 // ImeiChecker This function checks if the data buffer contains a valid IMEI number and returns it if found.
 func ImeiChecker(dataBuffer any) ([]byte, bool, error) {
 
-	data, err := transformData(dataBuffer)
+	data, err := helpers.TransformData(dataBuffer)
 	if err != nil {
 		return nil, false, fmt.Errorf("failed to transform data: %v", err)
 	}
@@ -32,7 +33,7 @@ func ImeiChecker(dataBuffer any) ([]byte, bool, error) {
 // Crc16Checker - This function checks if the crc16 from source buffer containts correct CRC16-IBM for Teltonika Device
 func Crc16Checker(dataBuffer any) error {
 
-	data, err := transformData(dataBuffer)
+	data, err := helpers.TransformData(dataBuffer)
 	if err != nil {
 		return fmt.Errorf("failed to transform data: %v", err)
 	}
@@ -58,7 +59,7 @@ func Crc16Checker(dataBuffer any) error {
 // CodecRecognizer This function identifies the codec type from the AVL data packet and returns the codec ID if recognized.
 func CodecRecognizer(avlDataPacket any) (byte, error) {
 
-	data, err := transformData(avlDataPacket)
+	data, err := helpers.TransformData(avlDataPacket)
 	if err != nil {
 		return 0x00, fmt.Errorf("failed to transform data: %v", err)
 	}

@@ -2,9 +2,9 @@ package codec12
 
 import (
 	"github.com/rojack96/gonika/codec/constant"
-	"github.com/rojack96/gonika/codec/gprs_message/helpers"
-	mapper "github.com/rojack96/gonika/codec/gprs_message/models"
+	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/internal/parsers"
+	"github.com/rojack96/gonika/models"
 )
 
 func NewEncoder() *codec12 {
@@ -16,7 +16,7 @@ func NewEncoder() *codec12 {
 
 // Encode build the message received in a message to write in Codec12
 func (c *codec12) Encode() []byte {
-	var cmd mapper.CommandMessage
+	var cmd models.RawCommandMessage
 
 	cmd.Preamble = [4]byte{0x00, 0x00, 0x00, 0x00}
 	cmd.CodecID = constant.Codec12

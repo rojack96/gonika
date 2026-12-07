@@ -2,12 +2,14 @@ package constant
 
 // Codecs
 const (
+	// Device Data Sending Codecs
 	Codec8    = 0x8
 	Codec8ext = 0x8E
 	Codec16   = 0x10
-	Codec12   = 0x0C
-	Codec13   = 0x0D
-	Codec14   = 0x0E
+	// GPRS Message Codecs
+	Codec12 = 0x0C
+	Codec13 = 0x0D
+	Codec14 = 0x0E
 )
 
 const (

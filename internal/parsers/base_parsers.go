@@ -3,7 +3,7 @@ package parsers
 import (
 	"encoding/binary"
 
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/models"
 )
 
 type BaseParser interface {

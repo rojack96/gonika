@@ -1,13 +1,13 @@
 package models
 
-type CodeSpecificMapperParam interface {
+type RawCodecSpecificParam interface {
 	isSpecificMapperParam()
 }
 
-func (Codec13) isSpecificMapperParam() {}
-func (Codec14) isSpecificMapperParam() {}
+func (RawCodec13) isSpecificMapperParam() {}
+func (RawCodec14) isSpecificMapperParam() {}
 
-type CommandMessage struct {
+type RawCommandMessage struct {
 	// Preamble (4 bytes) the packet starts with four zero bytes.
 	Preamble [4]byte
 	// Data Size (4 bytes)  size is calculated from Codec ID field to the second command or response quantity field.
@@ -20,7 +20,7 @@ type CommandMessage struct {
 	Type byte
 	// Command Size (4 bytes) command or response length.
 	CommandSize [4]byte
-	CodeSpecificMapperParam
+	RawCodecSpecificParam
 	// Command (X bytes) command or response in HEX.
 	Command []byte
 	// Command Quantity 2 (1 byte) a byte which defines how many records (commands or responses) is in the packet.
@@ -32,7 +32,7 @@ type CommandMessage struct {
 	Crc16 [4]byte
 }
 
-type ResponseMessage struct {
+type RawResponseMessage struct {
 	// Preamble (4 bytes) the packet starts with four zero bytes.
 	Preamble [4]byte
 	// Data Size (4 bytes)  size is calculated from Codec ID field to the second command or response quantity field.
@@ -45,7 +45,7 @@ type ResponseMessage struct {
 	Type byte
 	// Command Size (4 bytes) command or response length.
 	ResponseSize [4]byte
-	CodeSpecificMapperParam
+	RawCodecSpecificParam
 	// Command (X bytes) command or response in HEX.
 	Response []byte
 	// Command Quantity 2 (1 byte) a byte which defines how many records (commands or responses) is in the packet.
@@ -57,12 +57,12 @@ type ResponseMessage struct {
 	Crc16 [4]byte
 }
 
-type Codec13 struct {
+type RawCodec13 struct {
 	// Timestamp (4 bytes) a difference, in seconds, between the current time and midnight, January, 1970 UTC (UNIX time).
 	Timestamp [4]byte
 }
 
-type Codec14 struct {
+type RawCodec14 struct {
 	// Imei (8 bytes) it is send as HEX value. Example if device IMEI is 123456789123456 then IMEI data field will contain 0x0123456789123456 value.
 	Imei [8]byte
 }

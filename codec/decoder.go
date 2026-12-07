@@ -10,7 +10,8 @@ import (
 	codec12 "github.com/rojack96/gonika/codec/gprs_message/codec_12"
 	codec13 "github.com/rojack96/gonika/codec/gprs_message/codec_13"
 	codec14 "github.com/rojack96/gonika/codec/gprs_message/codec_14"
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/internal/helpers"
+	"github.com/rojack96/gonika/models"
 )
 
 // Decoder is the main struct responsible for decoding AVL data packets and GPRS messages.
@@ -142,10 +143,16 @@ type GprsDecoder interface {
 	DecodeResponse() *models.ResponseMessage
 }
 
+// Deprecated: Use NewDecoder instead. DeviceDataSendingDecoderFactory creates a new AvlDecoder based on the provided AVL data packet.
 func DeviceDataSendingDecoderFactory(avlDataPacket any) (AvlDecoder, error) {
+	return NewDecoder(avlDataPacket)
+}
+
+// NewDecoder creates a new AvlDecoder based on the provided AVL data packet. It determines the codec ID from the packet and returns the appropriate decoder implementation.
+func NewDecoder(avlDataPacket any) (AvlDecoder, error) {
 	const codecIDIndex = 8
 
-	data, err := transformData(avlDataPacket)
+	data, err := helpers.TransformData(avlDataPacket)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transform data: %v", err)
 	}
@@ -172,7 +179,7 @@ func DeviceDataSendingDecoderFactory(avlDataPacket any) (AvlDecoder, error) {
 func GprsMessageDecoderFactory(gprsMessagePacket any) (GprsDecoder, error) {
 	const codecIDIndex = 8
 
-	data, err := transformData(gprsMessagePacket)
+	data, err := helpers.TransformData(gprsMessagePacket)
 	if err != nil {
 		return nil, fmt.Errorf("failed to transform data: %v", err)
 	}

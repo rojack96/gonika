@@ -5,7 +5,7 @@ import (
 
 	cdc "github.com/rojack96/gonika/codec"
 	"github.com/rojack96/gonika/codec/constant"
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/models"
 )
 
 func main() {
@@ -63,7 +63,7 @@ func codec8(enabled bool) {
 		fmt.Println("err2", err)
 	}
 
-	decoder, err := cdc.DeviceDataSendingDecoderFactory(raw)
+	decoder, err := cdc.NewDecoder(raw)
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -119,7 +119,7 @@ func codec8ext(enabled bool) {
 	if err != nil {
 		fmt.Println("err2", err)
 	}
-	decoder, err := cdc.DeviceDataSendingDecoderFactory(raw)
+	decoder, err := cdc.NewDecoder(raw)
 	if err != nil {
 		fmt.Println(err)
 		return
@@ -175,7 +175,7 @@ func codec16(enabled bool) {
 	if err != nil {
 		fmt.Println("err2", err)
 	}
-	decoder, err := cdc.DeviceDataSendingDecoderFactory(raw)
+	decoder, err := cdc.NewDecoder(raw)
 	if err != nil {
 		fmt.Println(err)
 		return

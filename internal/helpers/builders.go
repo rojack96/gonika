@@ -7,8 +7,7 @@ import (
 	"time"
 
 	"github.com/getrak/crc16"
-	"github.com/rojack96/gonika/codec/device_data_sending/models"
-	m "github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/models"
 )
 
 type Builders struct{}
@@ -56,10 +55,33 @@ func (b *Builders) MergeDataUDP(data models.AvlDataPacketByteUDP) []byte {
 	return message
 }
 
+func (b *Builders) MergeMessage(command models.RawCommandMessage) []byte {
+	message := make([]byte, 0)
+	message = append(message, command.Preamble[:]...)
+	message = append(message, command.DataSize[:]...)
+	message = append(message, command.CodecID)
+	message = append(message, command.CommandQuantity1)
+	message = append(message, command.Type)
+	message = append(message, command.CommandSize[:]...)
+	message = append(message, command.Command...)
+	message = append(message, command.CommandQuantity2)
+
+	return message
+}
+
 /* ---------- Data to byte transformation ----------*/
 
 func (b *Builders) DataFieldLength(command models.AvlDataPacketByteTCP) [4]byte {
 	ds := len(command.AvlDataArray.AvlData) + 4 // 4 is equal to len of CodecID, CommandQuantity (1 & 2), Type
+	return b.fourBytesTransformation(ds)
+}
+
+func (b *Builders) CommandSize(command []byte) [4]byte {
+	return b.fourBytesTransformation(len(command))
+}
+
+func (b *Builders) DataSize(command models.RawCommandMessage) [4]byte {
+	ds := len(command.CommandSize) + len(command.Command) + 4 // CodecID, quantities (1 and 2), and Type
 	return b.fourBytesTransformation(ds)
 }
 
@@ -105,7 +127,7 @@ func (b *Builders) GenerationType() byte {
 	return byte(r.Intn(8)) // 0–7
 }
 
-func (b *Builders) GpsElement(result *[]byte, gps m.GpsElementEncoder) error {
+func (b *Builders) GpsElement(result *[]byte, gps models.GpsElementEncoder) error {
 	lat, err := b.coordinateStringToBytes(gps.Latitude)
 	if err != nil {
 		return err

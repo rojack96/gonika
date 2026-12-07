@@ -4,10 +4,9 @@ import (
 	"encoding/hex"
 	"errors"
 
-	"github.com/rojack96/gonika/codec/gprs_message/helpers"
-	mapper "github.com/rojack96/gonika/codec/gprs_message/models"
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/internal/parsers"
+	"github.com/rojack96/gonika/models"
 )
 
 type codec14 struct {
@@ -41,7 +40,7 @@ func (c *codec14) DecodeResponse() *models.ResponseMessage {
 	result.Response = string(data.Response)
 	result.ResponseQuantity2 = c.parser.Quantity(data.ResponseQuantity2)
 	result.Crc16 = c.parser.Crc16(data.Crc16)
-	imei := data.CodeSpecificMapperParam.(mapper.Codec14).Imei
+	imei := data.RawCodecSpecificParam.(models.RawCodec14).Imei
 	codecSpecificParam := models.Codec14{Imei: hex.EncodeToString(imei[:])}
 	result.CodecSpecificParam = codecSpecificParam
 

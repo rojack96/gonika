@@ -1,7 +1,6 @@
 package codec
 
 import (
-	"encoding/hex"
 	"fmt"
 
 	"github.com/rojack96/gonika/codec/constant"
@@ -11,7 +10,7 @@ import (
 	codec12 "github.com/rojack96/gonika/codec/gprs_message/codec_12"
 	codec13 "github.com/rojack96/gonika/codec/gprs_message/codec_13"
 	codec14 "github.com/rojack96/gonika/codec/gprs_message/codec_14"
-	m "github.com/rojack96/gonika/codec/models"
+	m "github.com/rojack96/gonika/models"
 )
 
 type AvlEncoder interface {
@@ -23,7 +22,15 @@ type GprsEncoder interface {
 	Encode() []byte
 }
 
+// Deprecated: Use NewEncoder instead.
+// DeviceDataSendingEncoderFactory creates a new AvlEncoder based on the provided codec ID.
 func DeviceDataSendingEncoderFactory(codecID byte) (AvlEncoder, error) {
+	return NewEncoder(codecID)
+}
+
+// NewEncoder creates a new AvlEncoder based on the provided codec ID.
+// It returns the appropriate encoder implementation for the specified codec.
+func NewEncoder(codecID byte) (AvlEncoder, error) {
 	switch codecID {
 	case constant.Codec8:
 		return codec8.NewEncoder(), nil
@@ -36,7 +43,7 @@ func DeviceDataSendingEncoderFactory(codecID byte) (AvlEncoder, error) {
 	}
 }
 
-func GprsMessageEncoderFactory(codecID byte) (GprsEncoder, error) {
+func NewGprsMessageEncoder(codecID byte) (GprsEncoder, error) {
 	switch codecID {
 	case constant.Codec12:
 		return codec12.NewEncoder(), nil
@@ -46,26 +53,5 @@ func GprsMessageEncoderFactory(codecID byte) (GprsEncoder, error) {
 		return codec14.NewEncoder(), nil
 	default:
 		return nil, fmt.Errorf("unsupported codec: 0x%X", codecID)
-	}
-}
-
-func transformData(dataBuffer any) ([]byte, error) {
-	switch v := dataBuffer.(type) {
-
-	case []byte:
-		return v, nil
-
-	case string:
-		data, err := hex.DecodeString(v)
-		if err != nil {
-			return nil, fmt.Errorf("invalid hex string: %w", err)
-		}
-		return data, nil
-
-	default:
-		return nil, fmt.Errorf(
-			"invalid packet type: expected []byte or hex string, got %T",
-			dataBuffer,
-		)
 	}
 }

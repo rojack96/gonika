@@ -4,7 +4,7 @@ import (
 	"encoding/binary"
 	"testing"
 
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/models"
 )
 
 func TestPreamble(t *testing.T) {

@@ -5,29 +5,29 @@ import (
 	"maps"
 
 	"github.com/rojack96/gonika/codec/constant"
-	utils "github.com/rojack96/gonika/codec/device_data_sending/helpers"
-	"github.com/rojack96/gonika/codec/models"
+	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/internal/parsers"
+	"github.com/rojack96/gonika/models"
 )
 
 type codec16 struct {
 	avlDataPacket []byte
 	parser        parsers.BaseParser
-	builder       *utils.Builders
+	builder       *helpers.Builders
 }
 
 func New(avlDataPacket []byte) *codec16 {
 	return &codec16{
 		avlDataPacket: avlDataPacket,
 		parser:        parsers.NewBaseParser(),
-		builder:       utils.NewBuilders(),
+		builder:       helpers.NewBuilders(),
 	}
 }
 
 func (c *codec16) DecodeTCP() *models.AvlDataPacketTCP {
 	var result models.AvlDataPacketTCP
 
-	data := utils.DataMapping(c.avlDataPacket)
+	data := helpers.DataMapping(c.avlDataPacket)
 
 	result.Preamble = c.parser.Preamble(data.AvlDataPacketHeader.Preamble)
 	result.CodecID = c.parser.CodecID(data.AvlDataArray.CodecID)
@@ -67,7 +67,7 @@ func (c *codec16) DecodeTCP() *models.AvlDataPacketTCP {
 func (c *codec16) DecodeTCPflat() *models.AvlDataPacketFlat {
 	var result models.AvlDataPacketFlat
 
-	data := utils.DataMapping(c.avlDataPacket)
+	data := helpers.DataMapping(c.avlDataPacket)
 
 	result.CodecID = c.parser.CodecID(data.AvlDataArray.CodecID)
 	result.NumberOfData1 = c.parser.NumberOfData(data.AvlDataArray.NumberOfData1)
@@ -119,7 +119,7 @@ func (c *codec16) DecodeTCPflat() *models.AvlDataPacketFlat {
 func (c *codec16) DecodeUDP() *models.AvlDataPacketUDP {
 	var result models.AvlDataPacketUDP
 
-	data := utils.UdpDataMapping(c.avlDataPacket)
+	data := helpers.UdpDataMapping(c.avlDataPacket)
 
 	result.Length = c.parser.Parse2bytes(data.UdpChannelHeader.Length)
 	result.PacketID = c.parser.Parse2bytes(data.UdpChannelHeader.PacketID)
@@ -162,7 +162,7 @@ func (c *codec16) DecodeUDP() *models.AvlDataPacketUDP {
 func (c *codec16) DecodeUDPflat() *models.AvlDataPacketFlat {
 	var result models.AvlDataPacketFlat
 
-	data := utils.UdpDataMapping(c.avlDataPacket)
+	data := helpers.UdpDataMapping(c.avlDataPacket)
 
 	result.CodecID = c.parser.CodecID(data.AvlDataArray.CodecID)
 	result.NumberOfData1 = c.parser.NumberOfData(data.AvlDataArray.NumberOfData1)
