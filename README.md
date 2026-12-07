@@ -6,15 +6,15 @@ Gonika is a Go library for encoding and decoding AVL (Automatic Vehicle Location
 
 - Decode Device Data Sending packets: Codec 8, 8e, 16
 - Encode Device Data Sending packets: Codec 8, 8e, 16
-- Decode GPRS messages: Codec 12 (13/14 placeholders)
-- Encode GPRS messages: Codec 12, 13, 14
+- Decode GPRS commands with Codec 12 and responses with Codec 12, 13, 14
+- Build GPRS command packets with Codec 12, 13, 14
 - Separate parsing for TCP and UDP channels
 - Typed output models and flat representations for easy consumption
 - Modular parser utilities to handle big-endian binary fields
 
 ## Installation
 
-Require Go 1.20+ (or the Go version declared in `go.mod`).
+Requires Go 1.22 or later.
 
 Install with:
 
@@ -55,7 +55,9 @@ func main() {
 }
 ```
 
-For UDP packets, use `DecodeUDP()` or `DecodeUDPflat()` on the decoder.
+For UDP packets, use `DecodeUDP()` or `DecodeUDPflat()` on the decoder. The UDP
+channel header and AVL payload follow the
+[Teltonika Codec specification](https://wiki.teltonika-gps.com/view/Codec#Codec_8_protocol_sending_over_UDP).
 
 ### Encode an AVL packet
 
@@ -119,14 +121,18 @@ concrete model assigned to `AvlDataEncoder` must match the codec selected in
 
 ### GPRS messages
 
-Create a GPRS encoder with `NewGprsMessageEncoder`, passing the codec ID:
+`NewGprsMessageEncoder` selects the GPRS codec, but its current `GprsEncoder`
+interface does not expose `SetCommand`. Calling `Encode` immediately after the
+factory therefore creates a packet with an empty command.
+
+To encode a command, use the codec-specific constructor until command assignment
+is added to the high-level interface:
 
 ```go
-gprsEncoder, err := cdc.NewGprsMessageEncoder(constant.Codec12)
-if err != nil {
-    panic(err)
-}
+import gprs "github.com/rojack96/gonika/codec/gprs_message"
 
+gprsEncoder := gprs.NewCodec12Encoder()
+gprsEncoder.SetCommand("getinfo")
 commandPacket := gprsEncoder.Encode()
 ```
 
@@ -149,7 +155,7 @@ response := gprsDecoder.DecodeResponse()
 - `models/` — public and raw packet models
 - `internal/helpers/` — shared builders, mappers and data transformations
 - `internal/parsers/` — base parser utilities
-- `test/` — small example runner
+- `cmd/example/` — small manual example runner
 
 ## Testing & Development
 
@@ -157,8 +163,9 @@ Run tests and build locally:
 
 ```bash
 go test ./...
+go test -race ./...
 go build ./...
-go run test/test.go
+go run ./cmd/example
 ```
 
 ## Contributing
@@ -168,9 +175,3 @@ Issues and pull requests are welcome. Please keep changes focused and include te
 ## License
 
 See the `LICENSE` file in the repository root.
-# Gonika
-
-Gonika is a Go library for decoding data from Teltonika devices using 
-Teltonika codecs. 
-This library supports various codecs, including Codec 8, Codec 8 Extended, and Codec 16,
-enabling developers to easily interpret GPS and IoT data from Teltonika devices.

@@ -53,14 +53,16 @@ func codec8(enabled bool) {
 		},
 	}
 
-	encoder, err := cdc.DeviceDataSendingEncoderFactory(constant.Codec8)
+	encoder, err := cdc.NewEncoder(constant.Codec8)
 	if err != nil {
 		fmt.Println("err", err)
+		return
 	}
 
 	raw, err := encoder.EncodeTCP(avlSlice)
 	if err != nil {
 		fmt.Println("err2", err)
+		return
 	}
 
 	decoder, err := cdc.NewDecoder(raw)
@@ -110,14 +112,16 @@ func codec8ext(enabled bool) {
 		},
 	}
 
-	encoder, err := cdc.DeviceDataSendingEncoderFactory(constant.Codec8ext)
+	encoder, err := cdc.NewEncoder(constant.Codec8ext)
 	if err != nil {
 		fmt.Println("err", err)
+		return
 	}
 
 	raw, err := encoder.EncodeTCP(avlSlice)
 	if err != nil {
 		fmt.Println("err2", err)
+		return
 	}
 	decoder, err := cdc.NewDecoder(raw)
 	if err != nil {
@@ -135,9 +139,6 @@ func codec8ext(enabled bool) {
 }
 
 func codec16(enabled bool) {
-	if !enabled {
-		return
-	}
 	if !enabled {
 		return
 	}
@@ -166,14 +167,16 @@ func codec16(enabled bool) {
 		},
 	}
 
-	encoder, err := cdc.DeviceDataSendingEncoderFactory(constant.Codec16)
+	encoder, err := cdc.NewEncoder(constant.Codec16)
 	if err != nil {
 		fmt.Println("err", err)
+		return
 	}
 
 	raw, err := encoder.EncodeTCP(avlSlice)
 	if err != nil {
 		fmt.Println("err2", err)
+		return
 	}
 	decoder, err := cdc.NewDecoder(raw)
 	if err != nil {
@@ -203,7 +206,11 @@ func codec12Response(enabled bool) {
 	}
 
 	respCmd := decoder.DecodeResponse()
-	jsonData, _ := respCmd.MarshalJSON()
+	jsonData, err := respCmd.MarshalJSON()
+	if err != nil {
+		fmt.Println("Error marshaling JSON:", err)
+		return
+	}
 
 	fmt.Println(string(jsonData))
 }
@@ -221,7 +228,11 @@ func codec13Response(enabled bool) {
 	}
 
 	respCmd := decoder.DecodeResponse()
-	jsonData, _ := respCmd.MarshalJSON()
+	jsonData, err := respCmd.MarshalJSON()
+	if err != nil {
+		fmt.Println("Error marshaling JSON:", err)
+		return
+	}
 
 	fmt.Println(string(jsonData))
 }
@@ -239,7 +250,11 @@ func codec14Response(enabled bool) {
 	}
 
 	respCmd := decoder.DecodeResponse()
-	jsonData, _ := respCmd.MarshalJSON()
+	jsonData, err := respCmd.MarshalJSON()
+	if err != nil {
+		fmt.Println("Error marshaling JSON:", err)
+		return
+	}
 
 	fmt.Println(string(jsonData))
 }

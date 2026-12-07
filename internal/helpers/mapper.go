@@ -38,21 +38,21 @@ func UdpDataMapping(avlDataPacket []byte) *models.AvlDataPacketByteUDP {
 	}
 
 	udpChannelHeader := models.UdpChannelHeader{
-		Length:        [2]byte(avlDataPacket[0:4]),
-		PacketID:      [2]byte(avlDataPacket[4:8]),
-		NotUsableByte: avlDataPacket[8],
+		Length:        [2]byte(avlDataPacket[0:2]),
+		PacketID:      [2]byte(avlDataPacket[2:4]),
+		NotUsableByte: avlDataPacket[4],
 	}
 
 	avlPacketHeader := models.UdpAvlPacketHeader{
-		AvlPacketID: avlDataPacket[9],
-		ImeiLength:  [2]byte(avlDataPacket[10:12]),
-		Imei:        [15]byte(avlDataPacket[12:26]),
+		AvlPacketID: avlDataPacket[5],
+		ImeiLength:  [2]byte(avlDataPacket[6:8]),
+		Imei:        [15]byte(avlDataPacket[8:23]),
 	}
 
 	avlDataArray := models.AvlDataArray{
-		CodecID:       avlDataPacket[26],
-		NumberOfData1: avlDataPacket[27],
-		AvlData:       avlDataPacket[28 : len(avlDataPacket)-1],
+		CodecID:       avlDataPacket[23],
+		NumberOfData1: avlDataPacket[24],
+		AvlData:       avlDataPacket[25 : len(avlDataPacket)-1],
 		NumberOfData2: avlDataPacket[len(avlDataPacket)-1],
 	}
 

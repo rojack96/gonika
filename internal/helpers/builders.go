@@ -51,6 +51,7 @@ func (b *Builders) MergeDataUDP(data models.AvlDataPacketByteUDP) []byte {
 	message = append(message, data.AvlDataArray.NumberOfData1)
 	message = append(message, data.AvlDataArray.AvlData...)
 	message = append(message, data.AvlDataArray.NumberOfData2)
+	binary.BigEndian.PutUint16(message[:2], uint16(len(message)-2))
 
 	return message
 }

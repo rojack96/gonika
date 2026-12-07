@@ -3,6 +3,7 @@ package device_data_sending
 import (
 	"encoding/hex"
 	"errors"
+	"fmt"
 
 	"github.com/rojack96/gonika/codec/constant"
 	"github.com/rojack96/gonika/internal/helpers"
@@ -84,7 +85,10 @@ func avlDataArrayBuilderCodec8Ext(b helpers.Builders, avlData models.AvlDataArra
 	result := make([]byte, 0)
 
 	gps := avlData.GpsElementEncoder
-	io := avlData.AvlDataEncoder.(models.Codec8ExtEncoder)
+	io, ok := avlData.AvlDataEncoder.(models.Codec8ExtEncoder)
+	if !ok {
+		return nil, fmt.Errorf("invalid AVL data encoder for Codec 8 Extended: got %T, want models.Codec8ExtEncoder", avlData.AvlDataEncoder)
+	}
 
 	nOfOneByte := uint16(len(io.OneByte))
 	nOfTwoByte := uint16(len(io.TwoByte))
