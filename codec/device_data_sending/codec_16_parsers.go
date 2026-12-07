@@ -1,4 +1,4 @@
-package codec16
+package device_data_sending
 
 import (
 	"encoding/binary"

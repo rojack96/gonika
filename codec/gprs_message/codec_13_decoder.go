@@ -1,7 +1,6 @@
-package codec14
+package gprs_message
 
 import (
-	"encoding/hex"
 	"errors"
 
 	"github.com/rojack96/gonika/internal/helpers"
@@ -9,15 +8,15 @@ import (
 	"github.com/rojack96/gonika/models"
 )
 
-type codec14 struct {
+type codec13 struct {
 	command       string
 	avlDataPacket []byte
 	builders      *helpers.Builders
 	parser        parsers.BaseParser
 }
 
-func New(avlDataPacket []byte) *codec14 {
-	return &codec14{
+func NewCodec13(avlDataPacket []byte) *codec13 {
+	return &codec13{
 		avlDataPacket: avlDataPacket,
 		builders:      helpers.NewBuilders(),
 		parser:        parsers.NewBaseParser(),
@@ -26,10 +25,10 @@ func New(avlDataPacket []byte) *codec14 {
 
 /* ---------- Response ----------*/
 
-func (c *codec14) DecodeResponse() *models.ResponseMessage {
+func (c *codec13) DecodeResponse() *models.ResponseMessage {
 	var result models.ResponseMessage
 
-	data := helpers.ResponseDataMappingCodec14(c.avlDataPacket)
+	data := helpers.ResponseDataMappingCodec13(c.avlDataPacket)
 
 	result.Preamble = c.parser.Preamble(data.Preamble)
 	result.DataSize = c.parser.Parse4bytes(data.DataSize)
@@ -40,19 +39,19 @@ func (c *codec14) DecodeResponse() *models.ResponseMessage {
 	result.Response = string(data.Response)
 	result.ResponseQuantity2 = c.parser.Quantity(data.ResponseQuantity2)
 	result.Crc16 = c.parser.Crc16(data.Crc16)
-	imei := data.RawCodecSpecificParam.(models.RawCodec14).Imei
-	codecSpecificParam := models.Codec14{Imei: hex.EncodeToString(imei[:])}
-	result.CodecSpecificParam = codecSpecificParam
+	timestamp := data.RawCodecSpecificParam.(models.RawCodec13).Timestamp
+	codecSpefificParam := models.Codec13{Timestamp: c.parser.Parse4bytes(timestamp)}
+	result.CodecSpecificParam = codecSpefificParam
 
 	return &result
 }
 
 /* ---------- Command ----------*/
 
-func (c *codec14) DecodeCommand() (*models.CommandMessage, error) {
-	return nil, errors.New("DecodeCommand is not supported for codec14")
+func (c *codec13) DecodeCommand() (*models.CommandMessage, error) {
+	return nil, errors.New("DecodeCommand is not supported for codec13")
 }
 
-func (c *codec14) SetCommand(cmd string) {
+func (c *codec13) SetCommand(cmd string) {
 	c.command = cmd
 }

@@ -1,4 +1,4 @@
-package codec8ext
+package device_data_sending
 
 import (
 	"encoding/binary"

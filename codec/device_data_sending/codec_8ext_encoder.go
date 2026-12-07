@@ -1,4 +1,4 @@
-package codec8ext
+package device_data_sending
 
 import (
 	"encoding/hex"
@@ -10,7 +10,7 @@ import (
 	"github.com/rojack96/gonika/models"
 )
 
-func NewEncoder() *codec8ext {
+func NewCodec8ExtEncoder() *codec8ext {
 	return &codec8ext{
 		parser:  parsers.NewBaseParser(),
 		builder: helpers.NewBuilders(),
@@ -31,7 +31,7 @@ func (c *codec8ext) EncodeTCP(avlDataArray []models.AvlDataArrayEncoder) ([]byte
 	packet.AvlDataArray.NumberOfData2 = byte(nOfData)
 
 	for n := range nOfData {
-		data, err := avlDataArrayBuilderExt(*c.builder, avlDataArray[n])
+		data, err := avlDataArrayBuilderCodec8Ext(*c.builder, avlDataArray[n])
 		if err != nil {
 			return nil, err
 		}
@@ -68,7 +68,7 @@ func (c *codec8ext) EncodeUDP(imei string, avlDataArray []models.AvlDataArrayEnc
 	packet.AvlDataArray.NumberOfData2 = byte(nOfData)
 
 	for n := range nOfData {
-		data, err := avlDataArrayBuilderExt(*c.builder, avlDataArray[n])
+		data, err := avlDataArrayBuilderCodec8Ext(*c.builder, avlDataArray[n])
 		if err != nil {
 			return nil, err
 		}
@@ -80,7 +80,7 @@ func (c *codec8ext) EncodeUDP(imei string, avlDataArray []models.AvlDataArrayEnc
 	return result, nil
 }
 
-func avlDataArrayBuilderExt(b helpers.Builders, avlData models.AvlDataArrayEncoder) ([]byte, error) {
+func avlDataArrayBuilderCodec8Ext(b helpers.Builders, avlData models.AvlDataArrayEncoder) ([]byte, error) {
 	result := make([]byte, 0)
 
 	gps := avlData.GpsElementEncoder

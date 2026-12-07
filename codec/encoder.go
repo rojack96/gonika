@@ -4,12 +4,8 @@ import (
 	"fmt"
 
 	"github.com/rojack96/gonika/codec/constant"
-	codec16 "github.com/rojack96/gonika/codec/device_data_sending/codec_16"
-	codec8 "github.com/rojack96/gonika/codec/device_data_sending/codec_8"
-	codec8ext "github.com/rojack96/gonika/codec/device_data_sending/codec_8ext"
-	codec12 "github.com/rojack96/gonika/codec/gprs_message/codec_12"
-	codec13 "github.com/rojack96/gonika/codec/gprs_message/codec_13"
-	codec14 "github.com/rojack96/gonika/codec/gprs_message/codec_14"
+	dds "github.com/rojack96/gonika/codec/device_data_sending"
+	gprs "github.com/rojack96/gonika/codec/gprs_message"
 	m "github.com/rojack96/gonika/models"
 )
 
@@ -33,11 +29,11 @@ func DeviceDataSendingEncoderFactory(codecID byte) (AvlEncoder, error) {
 func NewEncoder(codecID byte) (AvlEncoder, error) {
 	switch codecID {
 	case constant.Codec8:
-		return codec8.NewEncoder(), nil
+		return dds.NewCodec8Encoder(), nil
 	case constant.Codec8ext:
-		return codec8ext.NewEncoder(), nil
+		return dds.NewCodec8ExtEncoder(), nil
 	case constant.Codec16:
-		return codec16.NewEncoder(), nil
+		return dds.NewCodec16Encoder(), nil
 	default:
 		return nil, fmt.Errorf("unsupported codec: 0x%X", codecID)
 	}
@@ -46,11 +42,11 @@ func NewEncoder(codecID byte) (AvlEncoder, error) {
 func NewGprsMessageEncoder(codecID byte) (GprsEncoder, error) {
 	switch codecID {
 	case constant.Codec12:
-		return codec12.NewEncoder(), nil
+		return gprs.NewCodec12Encoder(), nil
 	case constant.Codec13:
-		return codec13.NewEncoder(), nil
+		return gprs.NewCodec13Encoder(), nil
 	case constant.Codec14:
-		return codec14.NewEncoder(), nil
+		return gprs.NewCodec14Encoder(), nil
 	default:
 		return nil, fmt.Errorf("unsupported codec: 0x%X", codecID)
 	}

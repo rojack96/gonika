@@ -4,12 +4,8 @@ import (
 	"fmt"
 
 	"github.com/rojack96/gonika/codec/constant"
-	codec16 "github.com/rojack96/gonika/codec/device_data_sending/codec_16"
-	codec8 "github.com/rojack96/gonika/codec/device_data_sending/codec_8"
-	codec8ext "github.com/rojack96/gonika/codec/device_data_sending/codec_8ext"
-	codec12 "github.com/rojack96/gonika/codec/gprs_message/codec_12"
-	codec13 "github.com/rojack96/gonika/codec/gprs_message/codec_13"
-	codec14 "github.com/rojack96/gonika/codec/gprs_message/codec_14"
+	dds "github.com/rojack96/gonika/codec/device_data_sending"
+	gprs "github.com/rojack96/gonika/codec/gprs_message"
 	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/models"
 )
@@ -164,9 +160,9 @@ func NewDecoder(avlDataPacket any) (AvlDecoder, error) {
 	codecID := data[codecIDIndex]
 
 	var decoders = map[byte]func([]byte) AvlDecoder{
-		constant.Codec8:    func(b []byte) AvlDecoder { return codec8.New(b) },
-		constant.Codec8ext: func(b []byte) AvlDecoder { return codec8ext.New(b) },
-		constant.Codec16:   func(b []byte) AvlDecoder { return codec16.New(b) },
+		constant.Codec8:    func(b []byte) AvlDecoder { return dds.NewCodec8(b) },
+		constant.Codec8ext: func(b []byte) AvlDecoder { return dds.NewCodec8Ext(b) },
+		constant.Codec16:   func(b []byte) AvlDecoder { return dds.NewCodec16(b) },
 	}
 
 	if ctor, ok := decoders[codecID]; ok {
@@ -191,9 +187,9 @@ func GprsMessageDecoderFactory(gprsMessagePacket any) (GprsDecoder, error) {
 	codecID := data[codecIDIndex]
 
 	var decoders = map[byte]func([]byte) GprsDecoder{
-		constant.Codec12: func(b []byte) GprsDecoder { return codec12.New(b) },
-		constant.Codec13: func(b []byte) GprsDecoder { return codec13.New(b) },
-		constant.Codec14: func(b []byte) GprsDecoder { return codec14.New(b) },
+		constant.Codec12: func(b []byte) GprsDecoder { return gprs.NewCodec12(b) },
+		constant.Codec13: func(b []byte) GprsDecoder { return gprs.NewCodec13(b) },
+		constant.Codec14: func(b []byte) GprsDecoder { return gprs.NewCodec14(b) },
 	}
 
 	if ctor, ok := decoders[codecID]; ok {

@@ -1,4 +1,4 @@
-package codec8
+package device_data_sending
 
 import (
 	"encoding/hex"
@@ -16,7 +16,7 @@ type codec8 struct {
 	builder       *helpers.Builders
 }
 
-func New(avlDataPacket []byte) *codec8 {
+func NewCodec8(avlDataPacket []byte) *codec8 {
 	return &codec8{
 		avlDataPacket: avlDataPacket,
 		parser:        parsers.NewBaseParser(),

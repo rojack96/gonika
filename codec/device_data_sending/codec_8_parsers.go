@@ -1,4 +1,4 @@
-package codec8
+package device_data_sending
 
 import (
 	"encoding/hex"

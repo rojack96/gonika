@@ -1,20 +1,23 @@
-package codec12
+package gprs_message
 
 import (
+	"encoding/hex"
+	"errors"
+
 	"github.com/rojack96/gonika/internal/helpers"
 	"github.com/rojack96/gonika/internal/parsers"
 	"github.com/rojack96/gonika/models"
 )
 
-type codec12 struct {
+type codec14 struct {
 	command       string
 	avlDataPacket []byte
 	builders      *helpers.Builders
 	parser        parsers.BaseParser
 }
 
-func New(avlDataPacket []byte) *codec12 {
-	return &codec12{
+func NewCodec14(avlDataPacket []byte) *codec14 {
+	return &codec14{
 		avlDataPacket: avlDataPacket,
 		builders:      helpers.NewBuilders(),
 		parser:        parsers.NewBaseParser(),
@@ -23,10 +26,10 @@ func New(avlDataPacket []byte) *codec12 {
 
 /* ---------- Response ----------*/
 
-func (c *codec12) DecodeResponse() *models.ResponseMessage {
+func (c *codec14) DecodeResponse() *models.ResponseMessage {
 	var result models.ResponseMessage
 
-	data := helpers.ResponseDataMappingCodec12(c.avlDataPacket)
+	data := helpers.ResponseDataMappingCodec14(c.avlDataPacket)
 
 	result.Preamble = c.parser.Preamble(data.Preamble)
 	result.DataSize = c.parser.Parse4bytes(data.DataSize)
@@ -37,30 +40,19 @@ func (c *codec12) DecodeResponse() *models.ResponseMessage {
 	result.Response = string(data.Response)
 	result.ResponseQuantity2 = c.parser.Quantity(data.ResponseQuantity2)
 	result.Crc16 = c.parser.Crc16(data.Crc16)
+	imei := data.RawCodecSpecificParam.(models.RawCodec14).Imei
+	codecSpecificParam := models.Codec14{Imei: hex.EncodeToString(imei[:])}
+	result.CodecSpecificParam = codecSpecificParam
 
 	return &result
 }
 
 /* ---------- Command ----------*/
 
-func (c *codec12) DecodeCommand() (*models.CommandMessage, error) {
-	var result models.CommandMessage
-
-	data := helpers.CommandDataMappingCodec12(c.avlDataPacket)
-
-	result.Preamble = c.parser.Preamble(data.Preamble)
-	result.DataSize = c.parser.Parse4bytes(data.DataSize)
-	result.CodecID = c.parser.CodecID(data.CodecID)
-	result.CommandQuantity1 = c.parser.Quantity(data.CommandQuantity1)
-	result.Type = c.parser.Type(data.Type)
-	result.CommandSize = c.parser.Parse4bytes(data.CommandSize)
-	result.Command = string(data.Command)
-	result.CommandQuantity2 = c.parser.Quantity(data.CommandQuantity2)
-	result.Crc16 = c.parser.Crc16(data.Crc16)
-
-	return &result, nil
+func (c *codec14) DecodeCommand() (*models.CommandMessage, error) {
+	return nil, errors.New("DecodeCommand is not supported for codec14")
 }
 
-func (c *codec12) SetCommand(cmd string) {
+func (c *codec14) SetCommand(cmd string) {
 	c.command = cmd
 }

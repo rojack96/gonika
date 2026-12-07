@@ -1,4 +1,4 @@
-package codec12
+package gprs_message
 
 import (
 	"github.com/rojack96/gonika/codec/constant"
@@ -7,7 +7,7 @@ import (
 	"github.com/rojack96/gonika/models"
 )
 
-func NewEncoder() *codec12 {
+func NewCodec12Encoder() *codec12 {
 	return &codec12{
 		builders: helpers.NewBuilders(),
 		parser:   parsers.NewBaseParser(),

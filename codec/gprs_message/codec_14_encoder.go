@@ -1,4 +1,4 @@
-package codec13
+package gprs_message
 
 import (
 	"github.com/rojack96/gonika/codec/constant"
@@ -7,19 +7,19 @@ import (
 	"github.com/rojack96/gonika/models"
 )
 
-func NewEncoder() *codec13 {
-	return &codec13{
+func NewCodec14Encoder() *codec14 {
+	return &codec14{
 		builders: helpers.NewBuilders(),
 		parser:   parsers.NewBaseParser(),
 	}
 }
 
-// Encode build the message received in a message to write in Codec13
-func (c *codec13) Encode() []byte {
+// Encode build the message received in a message to write in Codec14
+func (c *codec14) Encode() []byte {
 	var cmd models.RawCommandMessage
 
 	cmd.Preamble = [4]byte{0x00, 0x00, 0x00, 0x00}
-	cmd.CodecID = constant.Codec13
+	cmd.CodecID = constant.Codec14
 	cmd.Type = constant.Command
 	cmd.CommandQuantity1 = 0x01
 	cmd.CommandQuantity2 = cmd.CommandQuantity1

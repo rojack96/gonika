@@ -1,4 +1,4 @@
-package codec16
+package device_data_sending
 
 import (
 	"encoding/hex"
@@ -16,7 +16,7 @@ type codec16 struct {
 	builder       *helpers.Builders
 }
 
-func New(avlDataPacket []byte) *codec16 {
+func NewCodec16(avlDataPacket []byte) *codec16 {
 	return &codec16{
 		avlDataPacket: avlDataPacket,
 		parser:        parsers.NewBaseParser(),
